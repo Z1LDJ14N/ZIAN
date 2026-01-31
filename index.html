@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XYZ Universe | by ZILDJIAN</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0070f3;
+            --secondary: #eef6ff;
+            --white: #ffffff;
+            --dark: #0f172a;
+            --transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--secondary);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* --- WELCOME SCREEN --- */
+        #welcome-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: linear-gradient(135deg, #ffffff 0%, #dbeafe 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .logo-main {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 6px solid var(--white);
+            box-shadow: 0 20px 40px rgba(0, 112, 243, 0.2);
+            animation: floating 3s ease-in-out infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .btn-start {
+            padding: 18px 45px;
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--white);
+            background: var(--primary);
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(0, 112, 243, 0.3);
+            transition: 0.3s;
+        }
+
+        /* --- MAIN LAYOUT --- */
+        .container {
+            display: none;
+            opacity: 0;
+            padding: 40px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+            transition: var(--transition);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        /* --- GRID SYSTEM --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 24px;
+            border: 1px solid rgba(0, 112, 243, 0.1);
+            transition: 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 112, 243, 0.1);
+            border-color: var(--primary);
+        }
+
+        /* --- MODUL PEMBELAJARAN VIEW --- */
+        #modul-pembelajaran {
+            display: none;
+        }
+
+        .modul-item {
+            background: var(--white);
+            margin-bottom: 15px;
+            padding: 20px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-left: 5px solid var(--primary);
+        }
+
+        .btn-back {
+            margin-bottom: 20px;
+            background: none;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 8px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* --- DONATION BOX --- */
+        .donation-banner {
+            background: var(--primary);
+            color: white;
+            padding: 30px;
+            border-radius: 25px;
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        .footer-text {
+            text-align: center;
+            padding: 30px;
+            font-size: 0.8rem;
+            color: #94a3b8;
+        }
+
+        /* UTILITY */
+        .show { display: block !important; opacity: 1 !important; }
+        .hide { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <div id="welcome-screen">
+        <img src="https://autoresbot.com/tmp_files/7f9a5a8b-3675-4e5c-91fa-c43a013f6ed5.jpg" class="logo-main">
+        <h1 style="color: var(--primary); margin-bottom: 10px;">WELCOME TO XYZ</h1>
+        <p style="margin-bottom: 25px; font-weight: 600; color: #64748b;">BY ZILDJIAN</p>
+        <button class="btn-start" onclick="entry()">Buka Dashboard</button>
+    </div>
+
+    <div id="dashboard-view" class="container">
+        <div class="section-title">
+            <h1>XYZ Main Dashboard</h1>
+            <p>Pilih fitur premium by ZILDJIAN</p>
+        </div>
+
+        <div class="grid">
+            <div class="card" onclick="showModul()">
+                <div style="font-size: 2rem;">📚</div>
+                <h3>Modul Pembelajaran</h3>
+                <p>Materi Coding, Bot, dan Design terlengkap.</p>
+            </div>
+            <div class="card" onclick="playMath()">
+                <div style="font-size: 2rem;">🎮</div>
+                <h3>Game Matematika</h3>
+                <p>Uji kecerdasan otakmu sekarang!</p>
+            </div>
+            <div class="card" onclick="window.open('https://whatsapp.com/channel/0029VbCH9SfCHDyseo0hGB3o')">
+                <div style="font-size: 2rem;">🚀</div>
+                <h3>XYZ Community</h3>
+                <p>Diskusi bareng member lain di WhatsApp.</p>
+            </div>
+        </div>
+
+        <div class="donation-banner">
+            <h3>Support ZILDJIAN</h3>
+            <p>GOPAY / DANA: 6285183122570</p>
+        </div>
+        <div class="footer-text">© 2026 V1-XYZ PRO by ZILDJIAN</div>
+    </div>
+
+    <div id="modul-pembelajaran" class="container">
+        <button class="btn-back" onclick="showDashboard()">← Kembali</button>
+        <div class="section-title">
+            <h1>Modul Pembelajaran</h1>
+            <p>Eksklusif by ZILDJIAN</p>
+        </div>
+
+        <div class="modul-list">
+            <div class="modul-item">
+                <div style="font-size: 1.5rem;">🌐</div>
+                <div>
+                    <h4>Web Development Dasar</h4>
+                    <p style="font-size: 0.8rem; color: #666;">Belajar HTML, CSS, & JS dari Nol.</p>
+                </div>
+            </div>
+            <div class="modul-item">
+                <div style="font-size: 1.5rem;">🤖</div>
+                <div>
+                    <h4>Bot Automations</h4>
+                    <p style="font-size: 0.8rem; color: #666;">Cara membuat bot WhatsApp & Telegram.</p>
+                </div>
+            </div>
+            <div class="modul-item">
+                <div style="font-size: 1.5rem;">🎨</div>
+                <div>
+                    <h4>UI/UX Design</h4>
+                    <p style="font-size: 0.8rem; color: #666;">Membuat tampilan web yang aesthetic.</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-text">Materi akan terus diupdate oleh ZILDJIAN</div>
+    </div>
+
+    <script>
+        function entry() {
+            document.getElementById('welcome-screen').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('welcome-screen').classList.add('hide');
+                document.getElementById('dashboard-view').classList.add('show');
+            }, 500);
+        }
+
+        function showModul() {
+            document.getElementById('dashboard-view').classList.remove('show');
+            document.getElementById('dashboard-view').classList.add('hide');
+            document.getElementById('modul-pembelajaran').classList.add('show');
+            window.scrollTo(0,0);
+        }
+
+        function showDashboard() {
+            document.getElementById('modul-pembelajaran').classList.remove('show');
+            document.getElementById('modul-pembelajaran').classList.add('hide');
+            document.getElementById('dashboard-view').classList.add('show');
+            window.scrollTo(0,0);
+        }
+
+        function playMath() {
+            const a = Math.floor(Math.random() * 10) + 1;
+            const b = Math.floor(Math.random() * 10) + 1;
+            const ans = prompt(`Berapa hasil dari ${a} + ${b}?`);
+            if(parseInt(ans) === (a+b)) {
+                alert("Pintar! Jawaban kamu benar.");
+            } else {
+                alert("Salah bro, coba lagi nanti!");
+            }
+        }
+    </script>
+</body>
+              </html>
